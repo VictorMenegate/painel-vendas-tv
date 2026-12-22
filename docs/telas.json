@@ -1,0 +1,10 @@
+{
+  "telas": [
+    { "nome": "inicio", "rota": "/", "tv": true },
+    { "nome": "canais", "rota": "/?cena=canais", "tv": true },
+    { "nome": "mes", "rota": "/?cena=mes", "tv": true },
+    { "nome": "metas", "rota": "/metas" },
+    { "nome": "tvs", "rota": "/tvs" },
+    { "nome": "simulador", "rota": "/simulador" }
+  ]
+}
