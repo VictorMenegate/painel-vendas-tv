@@ -1,0 +1,109 @@
+/* 1u = 1% da largura em 16:9; a altura também limita, para caber sem rolagem em telas mais quadradas ou mais largas. */
+.tv {
+  --u: min(1vw, 1.72vh);
+  --noite: #0a2229; --noite-2: #10303a; --risco: #24474f; --claro: #f3efe4; --baixo: #a5bcbc;
+  --real: #ffc145; --acima: #6fe3ac; --abaixo: #ff9a7d;
+  color-scheme: dark; position: relative; height: 100dvh; overflow: hidden; background: var(--noite); color: var(--claro);
+  font-size: calc(var(--u) * 1.25); line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.tv .quadro { height: 100%; padding: calc(var(--u) * 1.5) calc(var(--u) * 2.2) calc(var(--u) * 1.1); display: flex; flex-direction: column; gap: calc(var(--u) * 1.1); }
+.tv header, .tv footer { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.tv h1 { font-size: calc(var(--u) * 1.7); }
+.tv button, .tv footer a { font: inherit; color: var(--baixo); background: none; border: 0; border-radius: 99px; padding: .3em .85em; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.tv button:hover, .tv footer a:hover { background: var(--noite-2); color: var(--claro); }
+.tv :focus-visible { outline-color: var(--real); }
+.tv nav { display: flex; gap: .2em; }
+.tv nav [aria-pressed=true] { background: var(--noite-2); color: var(--claro); font-weight: 600; }
+.tv .relogio { margin-left: auto; display: flex; align-items: baseline; gap: calc(var(--u) * 1.2); color: var(--baixo); }
+.tv .relogio time { font-size: calc(var(--u) * 2.8); font-weight: 650; color: var(--claro); line-height: 1; }
+.tv .alerta { background: var(--real); color: #241800; font-weight: 620; padding: .5em 1em; border-radius: .5em; font-size: calc(var(--u) * 1.45); }
+.tv footer { font-size: calc(var(--u) * 1.05); color: var(--baixo); justify-content: space-between; }
+.tv .controles { display: flex; gap: .2em; }
+.tv.velho .cena { opacity: .5; filter: saturate(.3); }
+
+.tv .cena { flex: 1; min-height: 0; }
+.tv .total strong { display: block; font-size: calc(var(--u) * 7.6); line-height: 1; font-weight: 720; letter-spacing: -.045em; white-space: nowrap; }
+.tv .total span { display: block; margin-top: .45em; font-size: calc(var(--u) * 1.8); color: var(--baixo); }
+.tv .dados { display: flex; gap: calc(var(--u) * 3); }
+.tv .dados dt { line-height: 1; color: var(--baixo); font-size: calc(var(--u) * 1.1); }
+.tv .dados dd { display: inline-block; line-height: 1.4; font-size: calc(var(--u) * 1.9); font-weight: 650; letter-spacing: -.02em; }
+.tv .dados small { color: var(--baixo); margin-left: .6em; font-size: calc(var(--u) * 1.2); }
+
+.tv .dados small.acima { color: var(--acima); } .tv .dados small.abaixo { color: var(--abaixo); }
+
+.cena-dia { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) calc(var(--u) * 23); gap: calc(var(--u) * 1.3) calc(var(--u) * 2.6); }
+.placar-dia { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--u) * 3); }
+.ritmo { text-align: right; --c: var(--claro); } .ritmo.adiantado, .ritmo.batida { --c: var(--acima); } .ritmo.atrasado { --c: var(--abaixo); }
+.ritmo strong { display: block; font-size: calc(var(--u) * 4.6); line-height: 1; font-weight: 680; letter-spacing: -.035em; color: var(--c); white-space: nowrap; }
+.ritmo span { display: block; margin-top: .45em; font-size: calc(var(--u) * 1.8); color: var(--baixo); }
+.ritmo em { margin-left: .6em; font-style: normal; color: var(--real); }
+.pista { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * .4); }
+.pista figcaption { display: flex; gap: 1.6em; color: var(--baixo); font-size: calc(var(--u) * 1.1); } .pista figcaption span { display: flex; align-items: center; gap: .5em; } .pista figcaption i { width: 1.8em; border-top: 3px solid var(--real); } .pista figcaption .l-esperada { border-top: 3px dotted var(--claro); } .pista figcaption .l-passada { border-color: #55808a; }
+.corrida { flex: 1; min-height: 0; overflow: hidden; } .corrida svg { display: block; }
+.corrida text { fill: var(--baixo); } .corrida .hora { stroke: var(--risco); stroke-opacity: .5; }
+.corrida .faixa line { stroke: var(--risco); stroke-width: 1.5; } .corrida .faixa.principal line { stroke: var(--claro); stroke-opacity: .7; }
+.corrida .faixa tspan { fill: var(--claro); } .corrida .faixa.batida text, .corrida .faixa.batida tspan { fill: var(--acima); } .corrida .faixa.batida line { stroke: var(--acima); }
+.corrida path { stroke-linejoin: round; stroke-linecap: round; } .corrida .passada { fill: none; stroke: #55808a; stroke-width: 2; }
+.corrida .esperada { fill: none; stroke: var(--claro); stroke-width: 2.5; stroke-dasharray: 2 8; }
+.corrida .real { fill: none; stroke: var(--real); stroke-width: 5; } .corrida .ponta { fill: var(--real); stroke: var(--noite); stroke-width: 3; }
+.corrida .agora { stroke: var(--real); stroke-opacity: .5; stroke-dasharray: 3 5; }
+.corrida .vao { --c: var(--acima); } .corrida .vao.atrasado { --c: var(--abaixo); }
+.corrida .vao line { stroke: var(--c); stroke-width: 5; } .corrida .vao circle { fill: var(--c); } .corrida .vao text { fill: var(--c); font-weight: 700; font-size: 1.35em; paint-order: stroke; stroke: var(--noite); stroke-width: 6px; }
+.ultimas { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+/* A venda que não cabe inteira vai para uma segunda coluna, fora da vista. */
+.ultimas ol { flex: 1; min-height: 0; display: flex; flex-flow: column wrap; overflow: hidden; } .ultimas li { width: 100%; }
+ .ultimas h2 { font-size: calc(var(--u) * 1.1); font-weight: 400; color: var(--baixo); margin: 0 0 calc(var(--u) * .5); }
+.ultimas ol, .cena-canais ol, .escada { list-style: none; margin: 0; padding: 0; }
+.ultimas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1em; padding: calc(var(--u) * .5) 0 calc(var(--u) * .5) calc(var(--u) * 1); border-left: calc(var(--u) * .3) solid var(--cor); margin-bottom: calc(var(--u) * .55); }
+.ultimas b { font-size: calc(var(--u) * 1.6); font-weight: 650; line-height: 1.15; } .ultimas time, .ultimas small { color: var(--baixo); font-size: calc(var(--u) * 1.1); text-align: right; align-self: center; }
+.ultimas li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--u) * 1.15); } .ultimas .cancelada b { text-decoration: line-through; opacity: .6; }
+.cena-dia > .dados { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--risco); padding-top: calc(var(--u) * .9); }
+
+.cena-canais { display: flex; flex-direction: column; gap: calc(var(--u) * .6); }
+.legenda { align-self: flex-end; color: var(--baixo); display: flex; align-items: center; gap: .6em; } .legenda i { width: 4px; height: 1.3em; background: var(--claro); }
+.cena-canais ol { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: calc(var(--u) * 1); }
+.cena-canais li { display: grid; grid-template: auto minmax(0, 1fr) auto / calc(var(--u) * 5.5) minmax(0, 1fr) auto; column-gap: calc(var(--u) * 1.5); align-items: center; max-height: calc(var(--u) * 13); }
+.posicao { grid-row: 1 / -1; font-size: calc(var(--u) * 7); line-height: 1; font-weight: 720; color: var(--cor); text-align: center; }
+.cena-canais .nome, .cena-canais .valor { display: flex; align-items: baseline; gap: .8em; white-space: nowrap; } .cena-canais .valor { justify-content: flex-end; }
+.cena-canais strong { font-size: calc(var(--u) * 2.7); font-weight: 680; letter-spacing: -.025em; } .cena-canais small { font-size: calc(var(--u) * 1.4); color: var(--baixo); } .cena-canais small.acima { color: var(--acima); } .cena-canais small.abaixo { color: var(--abaixo); }
+.raia { grid-column: 2 / -1; position: relative; height: 72%; min-height: 14px; background: var(--noite-2); border-radius: 6px; } .raia i { display: block; height: 100%; border-radius: 6px; background: var(--cor); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.raia u { position: absolute; top: -14%; bottom: -14%; width: 4px; margin-left: -4px; background: var(--claro); box-shadow: 0 0 0 2px var(--noite); }
+.cena-canais li p { grid-column: 2 / -1; color: var(--baixo); display: flex; gap: 1.6em; } .cena-canais em { font-style: normal; color: var(--real); font-weight: 600; }
+
+.cena-mes { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: calc(var(--u) * 3.5); }
+.resumo-mes { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; } .cena-mes .total strong { font-size: calc(var(--u) * 6.4); }
+.escada { display: grid; gap: calc(var(--u) * 1.4); } .escada li { display: grid; grid-template-columns: 1fr auto; font-size: calc(var(--u) * 1.6); } .escada li div { grid-column: 1 / -1; margin-top: .35em; height: calc(var(--u) * 1.5); background: var(--noite-2); border-radius: 5px; overflow: hidden; }
+.escada i { display: block; height: 100%; background: var(--real); } .escada .batida i { background: var(--acima); } .escada .batida { color: var(--acima); }
+.cena-mes .dados { gap: calc(var(--u) * 1.5); justify-content: space-between; } .cena-mes .dados dd, .cena-mes .dados small { display: block; margin: 0; white-space: nowrap; }
+.calendario { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr); gap: calc(var(--u) * .55); min-height: 0; } .calendario > b { font-weight: 400; color: var(--baixo); text-align: center; }
+.calendario > div { --f: var(--real); position: relative; overflow: hidden; border-radius: calc(var(--u) * .5); background: var(--noite-2); padding: .4em .6em; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; }
+.calendario > div::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--cheio) * 100%); background: color-mix(in oklab, var(--f) 38%, var(--noite)); z-index: -1; }
+.calendario .faltou { --f: var(--abaixo); } .calendario .bateu, .calendario .completo { --f: var(--acima); } .calendario .hoje { outline: 3px solid var(--real); }
+.calendario span { font-weight: 650; font-size: calc(var(--u) * 1.4); } .calendario small { font-size: calc(var(--u) * 1.15); text-align: right; white-space: nowrap; } .calendario .futuro { color: var(--baixo); background: none; box-shadow: inset 0 0 0 1px var(--risco); }
+
+.entrou { position: absolute; left: 50%; top: calc(var(--u) * .8); transform: translateX(-50%); display: flex; gap: calc(var(--u) * 1); align-items: center; max-width: 96%; animation: chega .5s cubic-bezier(.2, 1.3, .4, 1); }
+.entrou > div { display: flex; align-items: center; gap: 1em; background: var(--claro); color: #0a2229; padding: calc(var(--u) * .9) calc(var(--u) * 1.6); border-radius: calc(var(--u) * .8); border-bottom: calc(var(--u) * .4) solid var(--cor); } .entrou b { font-size: calc(var(--u) * 2.5); font-weight: 720; letter-spacing: -.03em; white-space: nowrap; } .entrou small { display: block; opacity: .75; }
+.entrou p { background: var(--noite-2); padding: .5em 1em; border-radius: 99px; white-space: nowrap; }
+@keyframes chega { from { transform: translate(-50%, -160%); opacity: 0; } }
+.tv .festa { position: absolute; inset: 0; border-radius: 0; background: var(--real); color: #241800; display: grid; place-items: center; animation: abre .7s cubic-bezier(.2, .8, .2, 1); white-space: normal; } .tv .festa:hover { background: var(--real); color: #241800; }
+@keyframes abre { from { clip-path: circle(0 at 50% 60%); } to { clip-path: circle(120% at 50% 60%); } }
+.festa-texto { display: grid; gap: .1em; z-index: 1; } .festa-texto strong { font-size: calc(var(--u) * 11); line-height: 1; letter-spacing: -.05em; } .festa-texto small, .festa-texto b { font-size: calc(var(--u) * 3); }
+.graos { position: absolute; inset: 0; overflow: hidden; } .graos i { position: absolute; top: -8%; width: calc(var(--u) * 2.4 * var(--e)); aspect-ratio: 5 / 7; border-radius: 50%; background: linear-gradient(100deg, transparent 46%, #ffc145 46% 54%, transparent 54%), #6b3a12; animation: cai var(--t) linear var(--d) infinite; }
+@keyframes cai { from { transform: translateY(0) rotate(var(--giro)); } to { transform: translateY(118vh) rotate(calc(var(--giro) + 400deg)); } }
+.repouso { background: #000; } .repouso > div { position: absolute; display: grid; color: #7f8f8f; padding: 2vmin; } .repouso time { font-size: calc(var(--u) * 6); font-weight: 600; line-height: 1; } .repouso span { font-size: calc(var(--u) * 2); }
+.tv-aviso { display: grid; place-content: center; text-align: center; gap: 1em; font-size: max(16px, calc(var(--u) * 1.6)); } .tv-aviso h1 { font-size: 1.6em; }
+
+@media (max-width: 760px) {
+  .tv { --u: 9.6px; height: auto; min-height: 100dvh; font-size: 14px; }
+  .tv .quadro { min-height: 100dvh; padding: 16px 16px 12px; gap: 14px; transform: none !important; }
+  .tv header { flex-wrap: wrap; gap: 6px 10px; } .tv nav { order: 3; width: 100%; margin-left: -.85em; } .tv .relogio span { font-size: 13px; }
+  .tv .total strong, .cena-mes .total strong { font-size: 52px; } .tv .total span, .ritmo span { font-size: 15px; } .tv .alerta { font-size: 14px; }
+  .cena-dia, .cena-mes { display: flex; flex-direction: column; gap: 18px; } .placar-dia { flex-direction: column; align-items: flex-start; gap: 16px; } .ritmo { text-align: left; } .ritmo strong { font-size: 32px; }
+  .corrida { flex: none; height: 260px; } .pista figcaption { font-size: 12.5px; gap: 1em; } .ultimas ol { flex-wrap: nowrap; } .cena-dia > .dados { order: 2; } .ultimas { order: 3; }
+  .tv .dados, .cena-mes .dados { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .tv .dados dt { font-size: 12.5px; } .tv .dados dd { display: block; font-size: 20px; } .tv .dados small { margin: 0; font-size: 13px; }
+  .ultimas h2, .ultimas li span, .ultimas time, .ultimas small { font-size: 13px; } .ultimas b { font-size: 17px; }
+  .cena-canais ol { flex: none; grid-auto-rows: auto; gap: 26px; } .cena-canais li { grid-template-rows: auto; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; max-height: none; } .posicao { font-size: 34px; } .cena-canais strong { font-size: 18px; } .cena-canais small { font-size: 13px; } .cena-canais .nome small { display: none; } .raia { height: 22px; } .cena-canais li p { gap: 4px 12px; flex-wrap: wrap; font-size: 13px; }
+  .resumo-mes { gap: 20px; } .escada li { font-size: 15px; } .calendario { grid-auto-rows: 50px; gap: 4px; } .calendario > div { padding: 3px 5px; } .calendario span { font-size: 13px; } .calendario small { font-size: 10.5px; }
+  .tv footer { margin-top: auto; font-size: 13px; } .tv .controles button { padding-inline: .5em; }
+  .entrou { position: fixed; top: auto; width: calc(100% - 24px); bottom: 12px; flex-direction: column; } .entrou > div { width: 100%; } .entrou b { font-size: 22px; } .tv .festa { position: fixed; } .festa-texto strong { font-size: 54px; } .festa-texto small, .festa-texto b { font-size: 20px; }
+}

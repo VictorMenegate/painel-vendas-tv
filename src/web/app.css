@@ -1,0 +1,22 @@
+:root { --sobre-marca: #221700; }
+.marca i { background: linear-gradient(to top, var(--marca) 62%, color-mix(in oklab, var(--marca) 30%, transparent) 62%); }
+.porta { min-height: 100dvh; max-width: 380px; margin: auto; align-content: center; } .porta form { display: grid; gap: 12px; }
+
+.troca-mes { display: flex; align-items: center; gap: 4px; } .troca-mes b { min-width: 9.5em; text-align: center; text-transform: capitalize; }
+.faixas { display: grid; gap: 8px; } .faixas > .btn { justify-self: start; } .faixas > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto auto; gap: 8px; align-items: center; } .faixas label { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.dinheiro { display: flex; align-items: center; gap: 6px; } .dinheiro input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.pesos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .pesos label { display: grid; gap: 4px; text-align: center; font-size: 12px; color: var(--mudo); } .pesos input { width: 100%; text-align: center; padding-inline: 2px !important; color: var(--texto); font-size: 14px; }
+.agenda { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .agenda > b { font-size: 12px; font-weight: 550; color: var(--mudo); text-align: center; }
+.agenda button { display: grid; gap: 1px; text-align: left; align-content: space-between; min-height: 66px; padding: 7px 9px; border: 1px solid var(--linha); border-radius: 8px; background: var(--face); cursor: pointer; overflow: hidden; } .agenda button:hover:not(:disabled) { background: var(--face-2); } .agenda button:disabled { cursor: default; }
+.agenda span { font-size: 12px; color: var(--mudo); display: flex; justify-content: space-between; gap: 4px; } .agenda em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .agenda strong { font-size: 15px; font-weight: 620; font-variant-numeric: tabular-nums; } .agenda small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.agenda .especial { background: color-mix(in oklab, var(--marca) 14%, var(--face)); border-color: color-mix(in oklab, var(--marca) 45%, var(--linha)); } .agenda .hoje { outline: 2px solid var(--marca); } .agenda .livre strong { color: var(--mudo); font-weight: 450; }
+.link-tv { display: flex; gap: 8px; } .link-tv input { flex: 1; font-size: 13px; color: var(--mudo); }
+.cenas-edita { display: grid; gap: 6px; } .cenas-edita > div { display: grid; grid-template-columns: minmax(0, 1fr) 84px auto auto; gap: 8px; align-items: center; } .cenas-edita label { display: flex; gap: 8px; align-items: center; }
+.marcar { display: flex; gap: 8px; align-items: center; }
+.ponto { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--cor); margin-right: 8px; }
+.limite { width: 68px; text-align: right; }
+.segmento { display: inline-flex; background: var(--face-2); border-radius: 8px; padding: 3px; } .segmento button { border: 0; background: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; color: var(--mudo); } .segmento [aria-pressed=true] { background: var(--face); color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px #0002; }
+@media (max-width: 760px) {
+  .agenda { gap: 3px; } .agenda button { min-height: 52px; padding: 4px 5px; } .agenda em, .agenda small { display: none; } .agenda strong { font-size: 12px; }
+  .faixas > div { grid-template-columns: minmax(0, 1fr) auto auto; } .faixas .dinheiro { grid-row: 2; grid-column: 1 / -1; margin-bottom: 8px; }
+}
